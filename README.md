@@ -123,3 +123,7 @@ HR > Staff: click the date in the Joined column, pick the new date and click awa
 ## Recording leave that was already approved
 
 HR > Record leave: pick the person, leave type and dates, optionally who approved it and a note. It is saved as approved (flag "Recorded by HR"), takes the days off the balance, shows on the calendar and reports, and is written to the audit trail. There is no approver step and no balance block (going over the balance shows a warning). Leave that crosses a year end is entered as two entries. HR cannot record their own leave; another HR person has to. Use it for 2026 leave (so carry-forward is right) and for 2027 leave already approved on paper.
+
+## Keeping a free Supabase project awake
+
+Free Supabase projects pause after about a week without activity. A Vercel cron job (vercel.json) calls `/api/keepalive` every day at 10:00 Singapore time, which runs `public.keepalive()` (returns the time, touches no data). If the project is ever paused anyway, restore it in the Supabase dashboard. Moving to the Pro plan removes the need for this. Free projects also have no backups, so download the CSV exports (HR page, Finance page) regularly and keep them in Google Drive.
